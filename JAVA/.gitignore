@@ -1,0 +1,15 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Build directories
+target/
+bin/
+out/
+build/
+
+# IDE files
+.idea/
+*.iml
