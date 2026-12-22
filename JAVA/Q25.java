@@ -7,16 +7,14 @@ import java.sql.*;
 public class Q25{ 
     public static void main(String[] args) { 
         try { 
-            MyDB db = new MyDB(); 
-            db.executeUpdate("CREATE TABLE IF NOT EXISTS 
-EMPLOYEE (\r\n" + // 
-                    "    ID INT PRIMARY KEY NOT NULL 
-AUTO_INCREMENT,\r\n" + // 
-                    "    NAME VARCHAR(50),\r\n" + // 
-                    "    CODE VARCHAR(50),\r\n" + // 
-                    "    DESIGNATION VARCHAR(50),\r\n" + // 
-                    "    SALARY INT\r\n" + // 
-                    ");"); 
+            MyDB db = new MyDB();
+            db.executeUpdate("CREATE TABLE IF NOT EXISTS EMPLOYEE ("
+                    + " ID INT PRIMARY KEY NOT NULL AUTO_INCREMENT,"
+                    + " NAME VARCHAR(50),"
+                    + " CODE VARCHAR(50),"
+                    + " DESIGNATION VARCHAR(50),"
+                    + " SALARY INT"
+                    + ");");
             new App(db); 
  
         } catch (Exception e) { 
@@ -71,8 +69,7 @@ class AllEmployees extends JFrame {
         setLayout(new BorderLayout()); 
  
         try { 
-            ResultSet rs = db.executeQuery("SELECT * FROM 
-EMPLOYEE"); 
+            ResultSet rs = db.executeQuery("SELECT * FROM EMPLOYEE"); 
             JTable table = new JTable(buildTableModel(rs)); 
             add(new JScrollPane(table), BorderLayout.CENTER); 
         } catch (SQLException e) { 
@@ -139,24 +136,21 @@ class AddEmployee extends JFrame {
             try { 
                 Integer.parseInt(salaryField.getText()); 
             } catch (NumberFormatException e1) { 
-                JOptionPane.showMessageDialog(this, "Salary should be a 
-number"); 
+                JOptionPane.showMessageDialog(this, "Salary should be a number");
                 return; 
             } 
             try { 
-                db.executeUpdate( 
-                        "INSERT INTO EMPLOYEE (NAME, CODE, 
-DESIGNATION, SALARY) VALUES ('" + nameField.getText() 
-                                + "', '" + codeField.getText() + "', '" + 
-designationField.getText() + "', " 
-                                + salaryField.getText() 
-                                + ");"); 
-                JOptionPane.showMessageDialog(this, "Employee added 
-successfully"); 
+                db.executeUpdate(
+                        "INSERT INTO EMPLOYEE (NAME, CODE, "
+                                + "DESIGNATION, SALARY) VALUES ('" + nameField.getText()
+                                + "', '" + codeField.getText() + "', '"
+                                + designationField.getText() + "', "
+                                + salaryField.getText()
+                                + ");");
+                JOptionPane.showMessageDialog(this, "Employee added successfully");
             } catch (SQLException e1) { 
                 e1.printStackTrace(); 
-                JOptionPane.showMessageDialog(this, "Error adding 
-employee"); 
+                JOptionPane.showMessageDialog(this, "Error adding employee"); 
             } 
         }); 
         buttonPanel.add(submitButton); 

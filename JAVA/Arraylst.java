@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class ArrayLst{
+public class Arraylst{
     public static ArrayList<Integer> alternate(ArrayList<Integer> list1, ArrayList<Integer> list2) {
         ArrayList<Integer> result = new ArrayList<>();
         int size1 = list1.size();
